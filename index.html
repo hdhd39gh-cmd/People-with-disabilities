@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>لعبة اليوم العالمي للأشخاص ذوي الإعاقة</title>
+<style>
+:root{--green:#398b68;--mint:#e8f4ec;--gold:#f3d98f;--ink:#304238}
+*{box-sizing:border-box}body{margin:0;font-family:Tahoma,Arial,sans-serif;background:linear-gradient(145deg,#f7efd9,#e8f4ec);color:var(--ink);min-height:100vh;display:grid;place-items:center;padding:18px}
+main{width:min(720px,100%);background:#fff;border-radius:24px;padding:clamp(20px,5vw,38px);box-shadow:0 12px 40px #385d3b20}
+header{text-align:center}.symbol{font-size:48px}h1{font-size:clamp(23px,5vw,34px);color:var(--green);margin:8px 0}p{line-height:1.8}.sub{color:#68766d;margin-top:4px}
+.pills{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:22px 0}
+button{font:inherit;cursor:pointer;border:0;border-radius:14px;padding:14px 18px;font-weight:bold}
+.level{background:var(--mint);color:var(--green);border:2px solid transparent}.level.active{border-color:var(--green);background:#dceee2}
+.primary{background:var(--green);color:white;width:100%;margin-top:14px}.secondary{background:#f3f4ef;color:#44534a}
+.hide{display:none!important}.topline{display:flex;justify-content:space-between;gap:12px;align-items:center;font-weight:bold;margin:12px 0}
+.track{height:9px;background:#e9eee9;border-radius:20px;overflow:hidden}.fill{height:100%;background:var(--green);width:0;transition:width .25s}
+.question{font-size:clamp(19px,4vw,25px);line-height:1.7;margin:25px 0 18px}
+.answers{display:grid;gap:12px}.answer{text-align:right;background:#f7f8f4;color:var(--ink);border:2px solid #e5eae4;line-height:1.6}.answer:disabled{cursor:default;opacity:1}.answer.correct{border-color:#23945e;background:#e6f6eb}.answer.wrong{border-color:#d65a55;background:#fff0ee}
+.feedback{min-height:30px;font-weight:bold;margin-top:15px}.green{color:var(--green)}.red{color:#b7433e}
+.timer{font-variant-numeric:tabular-nums;background:#fff5d9;color:#775d12;border-radius:30px;padding:8px 13px}
+.result{text-align:center;padding:20px 0}.score{font-size:54px;color:var(--green);font-weight:bold}
+footer{text-align:center;color:#7a887e;font-size:12px;margin-top:22px}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="symbol" aria-label="شعار إمكانية الوصول">💙
+<svg viewBox="0 0 180 110" role="img" aria-label="رمز إمكانية الوصول" style="width:150px;height:92px;display:block;margin:auto">
+  <circle cx="90" cy="55" r="48" fill="#e8f4ec" stroke="#398b68" stroke-width="4"/>
+  <circle cx="90" cy="25" r="7" fill="#23865b"/>
+  <path d="M90 38 L90 59 L111 59 M90 48 L72 48 M90 59 L75 80 M90 59 L108 82" fill="none" stroke="#398b68" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="90" cy="63" r="24" fill="none" stroke="#398b68" stroke-width="5" stroke-dasharray="110 42" transform="rotate(-35 90 63)"/>
+</svg>
+<div style="font-size:14px;color:#398b68;font-weight:bold;margin-top:2px">إمكانية الوصول للجميع</div>
+</div>
+<h1>لنتعلّم ونتفاعل</h1>
+<div class="sub">لعبة اليوم العالمي للأشخاص ذوي الإعاقة</div>
+<p>١٠ أسئلة تفاعلية • ثلاثة خيارات • مؤقت • نتيجة فورية</p>
+</header>
+<section id="start">
+<h3 style="text-align:center">لعبة مخصصة للمرحلة الابتدائية</h3>
+<button class="primary" id="startBtn">ابدئي اللعب</button>
+</section>
+<section id="game" class="hide">
+<div class="topline"><span id="counter">السؤال ١ من ١٠</span><span class="timer">⏱ <span id="time">20</span> ثانية</span><span>⭐ <span id="score">0</span></span></div>
+<div class="track"><div class="fill" id="progress"></div></div>
+<div class="question" id="question"></div>
+<div class="answers" id="answers"></div>
+<div class="feedback" id="feedback" aria-live="polite"></div>
+<button class="primary hide" id="nextBtn">السؤال التالي ←</button>
+</section>
+<section id="result" class="result hide">
+<div class="symbol">🏆</div><h2>أحسنتِ!</h2>
+<div class="score"><span id="finalScore">0</span> / ١٠</div>
+<p id="message"></p>
+<button class="primary" id="againBtn">إعادة اللعب</button>
+</section>
+<section style="margin-top:24px;padding:16px;border-radius:16px;background:#e8f4ec;text-align:center;line-height:2">
+<strong style="color:#398b68">المدرسة الابتدائية الثانية والعشرون</strong><br>
+مديرة المدرسة: <strong>شادية صالح دليم</strong><br>
+سفيرة الثقافة المؤسسية: <strong>هدى جرفان</strong>
+</section>
+<footer>معًا نحو بيئة مدرسية دامجة تحترم الجميع 💙🌷</footer>
+</main>
+<script>
+const data={
+primary:[
+["ما المقصود بالأشخاص ذوي الإعاقة؟",["أشخاص لديهم احتياجات وقدرات متنوعة","أشخاص لا يستطيعون التعلم","أشخاص لا يحتاجون إلى أصدقاء"],0],
+["كيف نعامل زميلنا من ذوي الإعاقة؟",["نتجاهله","باحترام ومودة","نسخر منه"],1],
+["ما فائدة المنحدرات في المدارس؟",["للزينة","لتسهيل الوصول والحركة","للجلوس"],1],
+["إذا احتاج زميلك للمساعدة، ماذا تفعل؟",["أساعده بعد الاستئذان","أضحك عليه","أبتعد عنه"],0],
+["هل يستطيع الأشخاص ذوو الإعاقة تحقيق النجاح؟",["لا","نعم، بالإرادة والفرص المناسبة","في بعض الألعاب فقط"],1],
+["ماذا تعني كلمة الدمج؟",["إبعاد الآخرين","مشاركة الجميع دون تمييز","اللعب بمفردنا"],1],
+["ما التصرف الصحيح عند رؤية شخص يستخدم كرسيًا متحركًا؟",["أحترمه وأتعامل معه بشكل طبيعي","أحدق فيه","أمنعه من المشاركة"],0],
+["كيف نجعل مدرستنا مناسبة للجميع؟",["بتوفير التسهيلات المناسبة","بإغلاق المداخل","بتجاهل احتياجات الآخرين"],0],
+["هل التنمر على ذوي الإعاقة سلوك مقبول؟",["نعم","لا","أحيانًا"],1],
+["ما أجمل صفة نتعلمها من هذا اليوم؟",["التمييز","التعاطف والاحترام","السخرية"],1]
+]};
+let items=data.primary,idx=0,score=0,chosen=false,seconds=20,clock=null;
+const $=id=>document.getElementById(id);
+function start(){clearInterval(clock);items=data.primary;idx=0;score=0;$("start").classList.add("hide");$("result").classList.add("hide");$("game").classList.remove("hide");render()}
+function render(){
+ chosen=false;seconds=20;$("time").textContent=seconds;$("score").textContent=score;
+ $("counter").textContent=`السؤال ${idx+1} من ١٠`;$("progress").style.width=((idx+1)*10)+"%";
+ $("question").textContent=items[idx][0];$("feedback").textContent="";$("feedback").className="feedback";
+ $("nextBtn").classList.add("hide");$("answers").innerHTML="";
+ items[idx][1].forEach((t,i)=>{let b=document.createElement("button");b.className="answer";b.textContent=["أ) ","ب) ","ج) "][i]+t;b.onclick=()=>answer(i);$("answers").appendChild(b)});
+ clock=setInterval(()=>{seconds--;$("time").textContent=seconds;if(seconds<=0){clearInterval(clock);if(!chosen)answer(-1)}},1000)
+}
+function answer(i){
+ if(chosen)return;chosen=true;clearInterval(clock);
+ let correct=items[idx][2],buttons=[...$("answers").children];
+ buttons.forEach((b,n)=>{b.disabled=true;if(n===correct)b.classList.add("correct");if(n===i&&i!==correct)b.classList.add("wrong")});
+ if(i===correct){score++;$("score").textContent=score;$("feedback").textContent="إجابة صحيحة! أحسنتِ 🌟";$("feedback").classList.add("green")}
+ else{$("feedback").textContent=(i===-1?"انتهى الوقت! ":"إجابة غير صحيحة. ")+"الإجابة الصحيحة: "+items[idx][1][correct];$("feedback").classList.add("red")}
+ $("nextBtn").classList.remove("hide");$("nextBtn").textContent=idx===9?"عرض النتيجة":"السؤال التالي ←";
+}
+function next(){if(idx===9){clearInterval(clock);$("game").classList.add("hide");$("result").classList.remove("hide");$("finalScore").textContent=score;$("message").textContent=score>=8?"ممتاز! أداء رائع 🌟":score>=5?"أحسنتِ! واصلي التعلم 💚":"محاولة جميلة، أعيدي التحدي 🌷"}else{idx++;render()}}
+$("startBtn").onclick=start;$("nextBtn").onclick=next;$("againBtn").onclick=()=>{$("result").classList.add("hide");$("start").classList.remove("hide")};
+</script>
+</body></html>
